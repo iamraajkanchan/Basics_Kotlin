@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import self.sequence.BasicSequence
 import self.strings.StringFunctionExamples
 import utils.ExecutionTime
 import kotlin.time.ExperimentalTime
@@ -25,7 +26,8 @@ fun main() {
     val coroutineScope = CoroutineScope(Dispatchers.IO)
     // coroutineScope.launch { simulateCoroutineScopeExamples() } // This line is not working
     // runBlocking { simulateCoroutineScopeExamples() } // This line is working
-    simulateStringFunctionExamples()
+    // simulateStringFunctionExamples()
+    simulateBasicSequence()
 }
 
 suspend fun simulateCoroutineScopeAndBuilder() {
@@ -111,4 +113,11 @@ fun simulateStringFunctionExamples() {
     // println(stringFunctionExamples.getMyStringWindow(stringVar, 3))
     println("Contains QRS: ${stringFunctionExamples.checkMyStringContains(stringVar, "QRS")}")
     println("Contains QUERY: ${stringFunctionExamples.checkMyStringContains(stringVar, "QUERY")}")
+}
+
+fun simulateBasicSequence() {
+    val basicSequence = BasicSequence()
+    // basicSequence.createSequenceFromSequenceOf()
+    // basicSequence.createSequenceFromGenerateWithSeed()
+    basicSequence.createSequenceFromGenerateWithoutSeed()
 }
