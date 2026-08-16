@@ -48,4 +48,21 @@ class BasicSequence {
         //
         // Utility.printlog<BasicSequence>("generatedSequence : ${generatedSequence.toList().joinToString()}")
     }
+
+    fun iterateSequence() {
+        val heroes = sequenceOf("Spider Man", "Super Man", "Bat Man", "Hulk", "Punisher", "Jean Grey")
+        for (hero in heroes) {
+            println("${javaClass.simpleName} :: iterateSequence :: hero : $hero")
+        }
+    }
+
+    fun filterAndMapSequence() {
+        val heroes = sequenceOf("Spider Man", "Super Man", "Bat Man", "Hulk", "Punisher", "Jean Grey")
+        val dcHeroes = heroes.filter { it.dcCondition() }.map { "$it is in DC" }
+        val marvelHeroes = heroes.filter { !it.dcCondition() }.map { "$it is in Marvel" }
+        println("${javaClass.simpleName} :: filterAndMapSequence :: DCHeroes : ${dcHeroes.joinToString()}")
+        println("${javaClass.simpleName} :: filterAndMapSequence :: MarvelHeroes : ${marvelHeroes.joinToString()}")
+    }
+
+    fun String.dcCondition() : Boolean = this.contains("Super") || this.contains("Man") && this != "Spider Man"
 }

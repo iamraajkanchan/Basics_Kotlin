@@ -119,5 +119,7 @@ fun simulateBasicSequence() {
     val basicSequence = BasicSequence()
     // basicSequence.createSequenceFromSequenceOf()
     // basicSequence.createSequenceFromGenerateWithSeed()
-    basicSequence.createSequenceFromGenerateWithoutSeed()
+    // basicSequence.createSequenceFromGenerateWithoutSeed()
+    // basicSequence.iterateSequence()
+    basicSequence.filterAndMapSequence()
 }
