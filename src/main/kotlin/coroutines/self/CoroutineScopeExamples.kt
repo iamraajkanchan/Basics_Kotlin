@@ -69,4 +69,21 @@ class CoroutineScopeExamples {
      * main :: Hello from syncPrintWorld
      * Execution Time : 7 ms
      * */
+    suspend fun createCoroutineScopeWithException() {
+        val tempScope = CoroutineScope(Dispatchers.IO + SupervisorJob() + CoroutineExceptionHandler { _,e ->
+            println("${javaClass.simpleName} :: createCoroutineScopeWithException :: Exception: ${e.message}")
+        })
+        val asyncValue = tempScope.async {
+            repeat(10) {
+                delay(5000)
+            }
+            return@async 2000
+        }
+        val tempJob = tempScope.launch {
+            val asyncReturnValue = asyncValue.await()
+            println("${javaClass.simpleName} :: createCoroutineScopeWithException :: asyncReturnValue: $asyncReturnValue")
+        }
+        tempJob.join()
+        println("${javaClass.simpleName} :: createCoroutineScopeWithException :: Completing all the job")
+    }
 }

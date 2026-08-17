@@ -6,10 +6,12 @@ import coroutines.self.printWorldExplicitJob
 import dsa.practice.arrays.ArrayQuestion
 import dsa.apna_college.PatternQuestion
 import interview_practice.dsa.DSAOnString
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flowOn
@@ -18,16 +20,22 @@ import kotlinx.coroutines.runBlocking
 import self.sequence.BasicSequence
 import self.strings.StringFunctionExamples
 import utils.ExecutionTime
+import kotlin.jvm.javaClass
 import kotlin.time.ExperimentalTime
 import kotlin.time.TimedValue
 import kotlin.time.measureTimedValue
 
 fun main() {
-    val coroutineScope = CoroutineScope(Dispatchers.IO)
+    val coroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob() + CoroutineExceptionHandler { _, e ->
+        println("Main :: createCoroutineScopeWithException :: Exception: ${e.message}")
+    })
     // coroutineScope.launch { simulateCoroutineScopeExamples() } // This line is not working
     // runBlocking { simulateCoroutineScopeExamples() } // This line is working
+    coroutineScope.launch {
+        simulateCoroutineScopeExamples()
+    }
     // simulateStringFunctionExamples()
-    simulateBasicSequence()
+    // simulateBasicSequence()
 }
 
 suspend fun simulateCoroutineScopeAndBuilder() {
@@ -43,6 +51,7 @@ suspend fun simulateCoroutineScopeExamples() {
     val coroutineScopeInstance = CoroutineScopeExamples()
     coroutineScopeInstance.asyncPrintWorld()
     //coroutineScopeInstance.syncPrintWorld()
+    coroutineScopeInstance.createCoroutineScopeWithException()
 }
 
 fun simulateDSAOnString() {
