@@ -1,5 +1,9 @@
 package self.inline
 
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+import java.util.concurrent.TimeUnit
+
 /**
  * Definition: An inline function in Kotlin is a performance-optimization feature where the compiler copies
  * the function's bytecode and its lambda arguments directly into the call site during compilation, instead
@@ -25,5 +29,29 @@ package self.inline
  *** Short, frequently called functions (1–3 lines) or functions accepting lambdas/higher-order functions.
  **/
 class BasicInlineFunctionExample {
+
+    inline fun simpleAddFunctionWithoutInline(a: Int, b: Int, add: (result: Int) -> Unit) {
+        add.invoke(a + b)
+    }
+
+    inline fun doubleNestedAddMultiplyFunctionInline(a: Int, b: Int, multiple: Int , multiply: (add: () -> Int, multiple: Int) -> Unit) {
+        val addOperation: () -> Int = runBlocking {
+            delay(TimeUnit.SECONDS.toMillis(10))
+            ({ a + b })
+        }
+        multiply.invoke(addOperation, multiple)
+    }
+
+    inline fun tripleNestedAddMultiplyDivideFunctionInline(a: Int, b: Int, multiple: Int, quotient: Int, divide: (multiply:(add: () -> Int, multiple: Int) -> Int, quotient: Int) -> Unit) {
+        val addOperation: () -> Int = runBlocking {
+            delay(TimeUnit.SECONDS.toMillis(10))
+            ({a + b})
+        }
+        val multiplyOperation: (add: () -> Int, multiple: Int) -> Int = runBlocking {
+            delay(TimeUnit.SECONDS.toMillis(10))
+            ({ _, _ -> addOperation() * multiple })
+        }
+        divide.invoke(multiplyOperation, quotient)
+    }
 
 }

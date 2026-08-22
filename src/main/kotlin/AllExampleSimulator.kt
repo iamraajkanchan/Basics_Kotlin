@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import self.inline.BasicInlineFunctionExample
+import self.lamda.BasicLambdaFunctionExample
 import self.sequence.BasicSequence
 import self.strings.StringFunctionExamples
 import utils.ExecutionTime
@@ -31,11 +33,15 @@ fun main() {
     })
     // coroutineScope.launch { simulateCoroutineScopeExamples() } // This line is not working
     // runBlocking { simulateCoroutineScopeExamples() } // This line is working
+    /*
     coroutineScope.launch {
         simulateCoroutineScopeExamples()
     }
+    */
     // simulateStringFunctionExamples()
     // simulateBasicSequence()
+    // simulateBasicInlineFunction()
+    simulateBasicLambdaFunction()
 }
 
 suspend fun simulateCoroutineScopeAndBuilder() {
@@ -131,4 +137,38 @@ fun simulateBasicSequence() {
     // basicSequence.createSequenceFromGenerateWithoutSeed()
     // basicSequence.iterateSequence()
     basicSequence.filterAndMapSequence()
+}
+
+fun simulateBasicInlineFunction() {
+    val basicInlineFunction = BasicInlineFunctionExample()
+    // result it the parameter we are passing in the add lambda function
+    basicInlineFunction.simpleAddFunctionWithoutInline(5, 5) { result ->
+        println("simpleAddFunctionWithoutInline :: result : $result")
+    }
+    // add and multiple are the parameters we are passing in the multiply lambda function.
+    basicInlineFunction.doubleNestedAddMultiplyFunctionInline(5, 5, 2) { add, multiple ->
+        val result = add() * multiple
+        println("nestedAddMultiplyFunctionInline :: result : $result")
+    }
+    basicInlineFunction.tripleNestedAddMultiplyDivideFunctionInline(5,5,2,4) { divide, quotient ->
+        val result = divide(({5}), 2) /quotient
+        println("tripleNestedAddMultiplyDivideFunctionInline :: result : $result")
+    }
+}
+
+fun simulateBasicLambdaFunction() {
+    val basicLambdaFunction = BasicLambdaFunctionExample()
+    // result it the parameter we are passing in the add lambda function
+    basicLambdaFunction.simpleAddFunction(5, 5) { result ->
+        println("simpleAddFunction :: result : $result")
+    }
+    // add and multiple are the parameters we are passing in the multiply lambda function.
+    basicLambdaFunction.doubleNestedAddMultiplyFunction(5, 5, 2) { add, multiple ->
+        val result = add() * multiple
+        println("doubleNestedAddMultiplyFunction :: result : $result")
+    }
+    basicLambdaFunction.tripleNestedAddMultiplyDivideFunction(5,5,2,4) { divide, quotient ->
+        val result = divide(({5}), 2) /quotient
+        println("tripleNestedAddMultiplyDivideFunction :: result : $result")
+    }
 }
