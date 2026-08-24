@@ -167,8 +167,8 @@ fun simulateBasicLambdaFunction() {
         val result = add() * multiple
         println("doubleNestedAddMultiplyFunction :: result : $result")
     }
-    basicLambdaFunction.tripleNestedAddMultiplyDivideFunction(5,5,2,4) { divide, quotient ->
-        val result = divide(({5}), 2) /quotient
+    basicLambdaFunction.tripleNestedAddMultiplyDivideFunctionV1(5,5,4) { multiply, quotient ->
+        val result = multiply(({5}), 2) /quotient
         println("tripleNestedAddMultiplyDivideFunction :: result : $result")
     }
 }
