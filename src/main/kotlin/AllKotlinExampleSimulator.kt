@@ -16,13 +16,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import self.inline.BasicInlineFunctionExample
 import self.lamda.BasicLambdaFunctionExample
 import self.sequence.BasicSequence
 import self.strings.StringFunctionExamples
 import utils.ExecutionTime
-import kotlin.jvm.javaClass
 import kotlin.time.ExperimentalTime
 import kotlin.time.TimedValue
 import kotlin.time.measureTimedValue
@@ -33,15 +31,13 @@ fun main() {
     })
     // coroutineScope.launch { simulateCoroutineScopeExamples() } // This line is not working
     // runBlocking { simulateCoroutineScopeExamples() } // This line is working
-    /*
     coroutineScope.launch {
         simulateCoroutineScopeExamples()
     }
-    */
     // simulateStringFunctionExamples()
     // simulateBasicSequence()
     // simulateBasicInlineFunction()
-    simulateBasicLambdaFunction()
+    // simulateBasicLambdaFunction()
 }
 
 suspend fun simulateCoroutineScopeAndBuilder() {
