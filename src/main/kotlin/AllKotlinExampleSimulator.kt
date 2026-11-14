@@ -16,6 +16,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import self.anilThombre.CompareShiftSummaryExcelSheet
 import self.inline.BasicInlineFunctionExample
 import self.lamda.BasicLambdaFunctionExample
 import self.sequence.BasicSequence
@@ -38,6 +40,7 @@ fun main() {
     // simulateBasicSequence()
     // simulateBasicInlineFunction()
     // simulateBasicLambdaFunction()
+    simulateCompareShiftSummaryExcelSheet()
 }
 
 suspend fun simulateCoroutineScopeAndBuilder() {
@@ -167,4 +170,9 @@ fun simulateBasicLambdaFunction() {
         val result = multiply(({5}), 2) /quotient
         println("tripleNestedAddMultiplyDivideFunction :: result : $result")
     }
+}
+
+fun simulateCompareShiftSummaryExcelSheet() {
+    val compare = CompareShiftSummaryExcelSheet()
+    compare.generateCSV()
 }
