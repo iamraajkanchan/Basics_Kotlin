@@ -16,9 +16,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import self.anilThombre.CompareShiftSummaryExcelSheet
 import self.inline.BasicInlineFunctionExample
+import self.interfaceImpl.PayCraftOffice
 import self.lamda.BasicLambdaFunctionExample
 import self.sequence.BasicSequence
 import self.strings.StringFunctionExamples
@@ -28,19 +28,24 @@ import kotlin.time.TimedValue
 import kotlin.time.measureTimedValue
 
 fun main() {
+   /*
     val coroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob() + CoroutineExceptionHandler { _, e ->
         println("Main :: createCoroutineScopeWithException :: Exception: ${e.message}")
     })
+    */
     // coroutineScope.launch { simulateCoroutineScopeExamples() } // This line is not working
     // runBlocking { simulateCoroutineScopeExamples() } // This line is working
+    /*
     coroutineScope.launch {
         simulateCoroutineScopeExamples()
     }
+    */
     // simulateStringFunctionExamples()
     // simulateBasicSequence()
     // simulateBasicInlineFunction()
     // simulateBasicLambdaFunction()
-    simulateCompareShiftSummaryExcelSheet()
+    // simulateCompareShiftSummaryExcelSheet()
+    simulatePayCraftOffice()
 }
 
 suspend fun simulateCoroutineScopeAndBuilder() {
@@ -175,4 +180,9 @@ fun simulateBasicLambdaFunction() {
 fun simulateCompareShiftSummaryExcelSheet() {
     val compare = CompareShiftSummaryExcelSheet()
     compare.generateCSV()
+}
+
+fun simulatePayCraftOffice() {
+    val payCraftOffice = PayCraftOffice()
+    payCraftOffice.simulatePayCraftOfficeWork()
 }
