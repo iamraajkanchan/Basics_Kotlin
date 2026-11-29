@@ -13,9 +13,13 @@ class PayCraftOffice {
         // val raj = PayCraftTOMEngineer("Raj", "${UUID.randomUUID()}")
 
         ankit.printEmployeeInfo()
+        ankit.handleTOM()
         anil.printEmployeeInfo()
+        anil.handleEDC()
         mahesh.printEmployeeInfo()
+        mahesh.handleTVMReader()
         rahul.printEmployeeInfo()
+        rahul.handleTOM()
         // raj.printEmployeeInfo()
     }
 }
