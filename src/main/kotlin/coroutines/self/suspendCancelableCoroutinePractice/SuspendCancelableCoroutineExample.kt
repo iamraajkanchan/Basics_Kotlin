@@ -1,0 +1,4 @@
+package coroutines.self.suspendCancelableCoroutinePractice
+
+class SuspendCancelableCoroutineExample {
+}
