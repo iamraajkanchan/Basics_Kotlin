@@ -6,12 +6,9 @@ import coroutines.self.printWorldExplicitJob
 import dsa.practice.arrays.ArrayQuestion
 import dsa.apna_college.PatternQuestion
 import interview_practice.dsa.DSAOnString
-import kotlinx.coroutines.CoroutineExceptionHandler
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.flowOn
@@ -27,25 +24,29 @@ import kotlin.time.ExperimentalTime
 import kotlin.time.TimedValue
 import kotlin.time.measureTimedValue
 
-fun main() {
-   /*
+// If required you can suspend the main function.
+suspend fun main() {
+    // Created for learning purpose
+    /*
     val coroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob() + CoroutineExceptionHandler { _, e ->
         println("Main :: createCoroutineScopeWithException :: Exception: ${e.message}")
     })
     */
+    // coroutineScope.launch {} this is allowed in coroutineScope
+    // coroutineScope.async {} this is allowed in coroutineScope
+    // Created for learning purpose
+    // val supervisorScope = supervisorScope {}
+    // supervisorScope.launch {} this is not allowed in supervisorScope
+    // supervisorScope.async {} this is not allowed in supervisorScope
     // coroutineScope.launch { simulateCoroutineScopeExamples() } // This line is not working
     // runBlocking { simulateCoroutineScopeExamples() } // This line is working
-    /*
-    coroutineScope.launch {
-        simulateCoroutineScopeExamples()
-    }
-    */
+    simulateCoroutineScopeExamples()
     // simulateStringFunctionExamples()
     // simulateBasicSequence()
     // simulateBasicInlineFunction()
     // simulateBasicLambdaFunction()
     // simulateCompareShiftSummaryExcelSheet()
-    simulatePayCraftOffice()
+    // simulatePayCraftOffice()
 }
 
 suspend fun simulateCoroutineScopeAndBuilder() {
