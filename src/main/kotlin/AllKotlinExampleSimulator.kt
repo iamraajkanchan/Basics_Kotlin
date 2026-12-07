@@ -3,6 +3,7 @@ import coroutines.self.BasicCoroutines
 import coroutines.self.CoroutineScopeAndBuilder
 import coroutines.self.CoroutineScopeExamples
 import coroutines.self.printWorldExplicitJob
+import coroutines.self.suspendCancelableCoroutinePractice.SuspendCancellableCoroutineExample
 import dsa.practice.arrays.ArrayQuestion
 import dsa.apna_college.PatternQuestion
 import interview_practice.dsa.DSAOnString
@@ -40,13 +41,14 @@ suspend fun main() {
     // supervisorScope.async {} this is not allowed in supervisorScope
     // coroutineScope.launch { simulateCoroutineScopeExamples() } // This line is not working
     // runBlocking { simulateCoroutineScopeExamples() } // This line is working
-    simulateCoroutineScopeExamples()
+    // simulateCoroutineScopeExamples()
     // simulateStringFunctionExamples()
     // simulateBasicSequence()
     // simulateBasicInlineFunction()
     // simulateBasicLambdaFunction()
     // simulateCompareShiftSummaryExcelSheet()
     // simulatePayCraftOffice()
+    simulateSuspendCancellableCoroutineExample()
 }
 
 suspend fun simulateCoroutineScopeAndBuilder() {
@@ -186,4 +188,9 @@ fun simulateCompareShiftSummaryExcelSheet() {
 fun simulatePayCraftOffice() {
     val payCraftOffice = PayCraftOffice()
     payCraftOffice.simulatePayCraftOfficeWork()
+}
+
+fun simulateSuspendCancellableCoroutineExample() {
+    val suspendCancellableCoroutineExample = SuspendCancellableCoroutineExample()
+    suspendCancellableCoroutineExample.getUser()
 }
